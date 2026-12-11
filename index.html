@@ -122,7 +122,7 @@ label.btn{cursor:pointer;border-radius:10px;font-weight:600;color:#fff}
 </style>
 </head>
 <body>
-<header><h1>재고 스캐너 <small id="ver" style="font-size:11px;font-weight:400;opacity:.7">v33</small></h1><button id="btnPc" style="background:var(--green)">가격조회</button><button id="btnPp" style="background:var(--orange)">가격POP</button><button id="btnXp" style="background:var(--blue)">내보내기</button><button id="btnSp" style="background:#546e7a">설정</button><button id="btnNew">새 작업</button></header>
+<header><h1>재고 스캐너 <small id="ver" style="font-size:11px;font-weight:400;opacity:.7">v30-S2</small></h1><button id="btnPc" style="background:var(--green)">가격조회</button><button id="btnPp" style="background:var(--orange)">가격POP</button><button id="btnXp" style="background:var(--blue)">내보내기</button><button id="btnSp" style="background:#546e7a">설정</button><button id="btnNew">새 작업</button></header>
 <main>
 <div class="card">
   <div class="row">
@@ -155,6 +155,13 @@ label.btn{cursor:pointer;border-radius:10px;font-weight:600;color:#fff}
   <div style="text-align:center;margin-top:8px"><button class="btn gray hide" id="btnMore">더 보기</button></div>
 </div>
 
+<div class="card" id="svCard">
+  <div style="font-weight:700;margin-bottom:6px">서버 연동 <span class="small" id="svWho"></span></div>
+  <div class="bgrid"><button class="btn" id="svGetBtn" style="background:var(--blue)">서버에서 받기</button><button class="btn g" id="svPutBtn">수정 올리기</button></div>
+  <div class="bgrid" style="margin-top:4px"><button class="btn gray" id="svOpen">서버 로그인·설정</button></div>
+  <div class="small" style="margin-top:6px" id="svInfo">설정 메뉴에서 서버 주소와 아이디·비밀번호로 로그인하세요.</div>
+</div>
+
 <div class="card">
   <div class="row">
     <button class="btn g" id="btnExport">엑셀로 저장</button>
@@ -175,17 +182,25 @@ label.btn{cursor:pointer;border-radius:10px;font-weight:600;color:#fff}
   <div class="bgrid" style="margin-top:4px"><button class="btn g" id="btnEdSave">수정 파일 저장</button><button class="btn" id="btnEdShare">수정 파일 공유</button></div>
 </div>
 
+<div class="card" id="svCfgCard">
+  <b>서버 연동 설정</b> <span class="small" id="svAppVer"></span>
+  <div class="row" style="margin-top:6px">
+    <label style="flex:1 1 100%">서버 주소<input id="svUrlIn" type="text" inputmode="url" placeholder="예) https://stock.내도메인.com" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+    <label style="flex:1 1 100%">아이디<input id="svIdIn" type="text" placeholder="관리자가 알려 준 아이디" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+    <label style="flex:1 1 100%">비밀번호<input id="svPwIn" type="password" placeholder="관리자가 알려 준 비밀번호" autocomplete="off"></label>
+  </div>
+  <div class="bgrid"><button class="btn g" id="svLogin">로그인</button><button class="btn gray" id="svLogout">로그아웃</button></div>
+  <div class="small" style="margin-top:6px" id="svCfgInfo"></div>
+  <div class="small" style="margin-top:4px">아이디와 비밀번호는 서버 관리자가 만들어 주며, 앱에서는 바꿀 수 없습니다. 비밀번호는 이 폰에 저장하지 않고 로그인 상태만 유지합니다.</div>
+</div>
+
 <div class="card">
   <div class="row">
     <label>조회할 자료<select id="srcSel"><option value="first">DB 우선 → 백업</option><option value="db">DB만</option><option value="bk">DB_백업만</option></select></label>
-    <label>조회POP에 쓸 대표 가격<select id="priceSel"></select></label>
+    <label>대표 판매가 (조회·POP에 쓸 가격)<select id="priceSel"></select></label>
     <label>가격조회 화면에 표시할 가격<select id="pcSel"></select></label>
   </div>
   <div class="small" style="margin-top:6px">바코드를 조회할 자료와, 판매가로 쓸 열(판매가 1~10 중 선택)을 고릅니다. 선택은 기억됩니다.</div>
-  <div class="row" style="margin-top:10px;flex-direction:column;align-items:stretch;gap:6px"><b style="font-size:13px">저장 폴더 (엑셀로 저장할 때)</b>
-    <div id="dirInfo" style="font-size:13px">기본: 다운로드 폴더</div>
-    <div class="row" style="gap:8px"><button class="btn" id="dirPick" type="button">폴더 지정</button><button class="btn" id="dirClear" type="button">기본으로</button></div>
-    <div style="font-size:11px;opacity:.7">Chrome 132 이상 안드로이드에서 됩니다. 다운로드 폴더 자체는 고를 수 없으니 새 폴더(예: 문서/재고스캐너)를 만들어 고르세요. 앱을 다시 켜면 권한 확인이 한 번 나올 수 있습니다.</div></div>
   <div class="row" style="margin-top:10px"><label>바코드 기준 자리수 (0 = 검사 안 함)<input id="digSel" type="number" inputmode="numeric" min="0" max="30"></label></div>
   <div class="small" style="margin-top:6px">기준과 다른 자리수를 스캔하면 크게 경보음이 울립니다. 소리 확인:</div>
   <div class="bgrid" style="grid-template-columns:1fr 1fr 1fr"><button class="btn" id="tsOk" style="font-size:13px">정상 추가</button><button class="btn" id="tsNo" style="font-size:13px;background:var(--orange)">자료 없음</button><button class="btn r" id="tsDig" style="font-size:13px">자리수 오류</button></div>
@@ -193,8 +208,8 @@ label.btn{cursor:pointer;border-radius:10px;font-weight:600;color:#fff}
 
 <div class="card"><div class="sec" style="margin-top:0">앱할인가 (앱 전용)</div><div class="small">가격POP용으로 상품마다 정하는 할인가입니다. 폰에만 저장되며 PC 재고관리로 올리는 수정 파일·DB에는 들어가지 않습니다. 상품 수정 화면에서 입력하고, 아래 자동 계산(%)에도 포함할 수 있습니다.</div><div class="small" id="dcInfo" style="margin-top:6px"></div><div class="bgrid" style="margin-top:6px"><button class="btn gray" id="dcClear">앱할인가 전체 지우기</button></div></div>
 <div class="card" id="spRl"><div class="sec" style="margin-top:0">상품 수정 시 자동 계산 (%)</div>
-<div class="small">상품 수정·등록 화면에서 기준 가격(입고단가 / 소비자가 / 판매가 10 — 계산 방식에 따라 다름)을 입력하면 아래 %를 적용한 가격이 각 칸에 자동으로 들어갑니다. 들어간 뒤에도 숫자를 직접 고칠 수 있습니다. 비워 둔 가격은 자동 계산하지 않으며, 0%는 입력할 수 없습니다.</div>
-<div class="row" style="margin-top:8px"><label>계산 방식<select id="rlMode"><option value="markup">가산율 : 입고단가 × (1 + %)</option><option value="margin">마진율 : 입고단가 ÷ (1 − %)</option><option value="cons">소비자가 할인 : 소비자가 × (1 − %)</option><option value="s10">판매가 10 할인 : 판매가 10 × (1 − %)</option></select></label></div>
+<div class="small">상품 수정·등록 화면에서 입고단가(매입가)를 입력하면 아래 %를 적용한 가격이 각 칸에 자동으로 들어갑니다. 들어간 뒤에도 숫자를 직접 고칠 수 있습니다. 비워 둔 가격은 자동 계산하지 않으며, 0%는 입력할 수 없습니다.</div>
+<div class="row" style="margin-top:8px"><label>계산 방식<select id="rlMode"><option value="markup">가산율 : 입고단가 × (1 + %)</option><option value="margin">마진율 : 입고단가 ÷ (1 − %)</option></select></label></div>
 <div class="row"><label>끝자리<select id="rlUnit"><option value="1">1원 단위</option><option value="10">10원 단위</option><option value="50">50원 단위</option><option value="100">100원 단위</option></select></label><label>처리<select id="rlRound"><option value="round">반올림</option><option value="ceil">올림</option><option value="floor">내림</option></select></label></div>
 <table id="rlTab" style="margin-top:6px"></table>
 <div class="small" id="rlEx" style="margin-top:6px"></div></div>
@@ -206,7 +221,7 @@ label.btn{cursor:pointer;border-radius:10px;font-weight:600;color:#fff}
 <div class="small" style="margin:6px 0">불러온 DB(없으면 DB_백업)에서 이 열의 값을 매입가로 넣습니다. 자동 = 입고단가/매입단가.</div>
 <label class="xck"><input type="checkbox" id="xpNoData" checked><span>자료에 없는 바코드도 포함 (매입가는 빈 칸)</span></label>
 <label class="xck"><input type="checkbox" id="xpSkip0" checked><span>수량이 0 이하인 바코드는 제외</span></label>
-<div class="row"><label>파일 이름 앞부분 (작업명을 입력했으면 작업명_날짜_횟수로 저장되고, 작업명이 없을 때만 사용)<input id="xpName" placeholder="심포니업로드"></label></div></div>
+<div class="row"><label>파일 이름 앞부분<input id="xpName" placeholder="심포니업로드"></label></div></div>
 <div class="card"><div class="sec" style="margin-top:0">① 바코드 · 수량 (매입가 없음)</div>
 <div class="bgrid"><button class="btn g" id="xpS1">저장</button><button class="btn" id="xpH1">공유</button></div>
 <div class="sec">② 바코드 · 수량 · 매입가</div>
@@ -258,6 +273,7 @@ label.btn{cursor:pointer;border-radius:10px;font-weight:600;color:#fff}
 <div id="pg"><div id="pgTop"><button id="pgBack">‹ 뒤로</button><b>상품 정보 (DB)</b></div><div id="pgBody"></div></div>
 <div class="toast" id="toast"></div>
 
+<script src="config.js"></script>
 <script>
 window.addEventListener("error",e=>{try{const t=document.getElementById("toast");if(t){t.textContent="오류: "+(e.message||"")+" (줄 "+(e.lineno||"?")+")";t.style.display="block";setTimeout(()=>t.style.display="none",8000)}}catch(x){}});
 
@@ -594,16 +610,9 @@ $("fileIn").addEventListener("change",async e=>{
   e.target.value=""; $("bc").focus();
 });
 
-/* 내보내기 파일 이름: 작업명_날짜_횟수 (횟수 = 오늘 그 작업명으로 내보낸 번호). 작업명이 없으면 예전 이름 */
-function cleanJ(s){return String(s||"").replace(/[\\\/:*?"<>|]/g,"").trim()}
-function expLoad(){try{const o=JSON.parse(localStorage.getItem("expcnt")||"{}");if(o&&o.d===today()&&o.j)return o}catch(e){}return{d:today(),j:{}}}
-function expNext(){return (expLoad().j[cleanJ($("job").value)]||0)+1}
-function expBump(){try{const o=expLoad(),j=cleanJ($("job").value);o.j[j]=(o.j[j]||0)+1;localStorage.setItem("expcnt",JSON.stringify(o))}catch(e){}}
-function expBase(){const j=cleanJ($("job").value);if(!j)return "";return j+"_"+($("date").value||today()).replace(/-/g,"")+"_"+expNext()}
 function fname(){
-  const e=expBase(); if(e)return e+".xlsx";
-  const d=($("date").value||today()).replace(/-/g,""); const cl=cleanJ;
-  let n=d+"_모바일"; const w=cl($("worker").value); if(w)n+="_"+w; return n+".xlsx";
+  const d=($("date").value||today()).replace(/-/g,""); const cl=s=>s.replace(/[\\\/:*?"<>|]/g,"").trim();
+  let n=d+"_모바일"; const j=cl($("job").value),w=cl($("worker").value); if(j)n+="_"+j; if(w)n+="_"+w; return n+".xlsx";
 }
 function makeBlob(){
   const R=[]; R[0]=["모바일 스캔 (앱에서 저장)"]; R[1]=["작업명",$("job").value.trim(),"일자",$("date").value||today(),"작업자",$("worker").value.trim()];
@@ -612,33 +621,14 @@ function makeBlob(){
   rows.forEach((r,i)=>{const L=lookup(r.b),c=cum.get(r.b)||0; R[4+i]=[i+1,String(r.b),r.q,L.name==="(자료에 없음)"?"(자료에 없음)":L.name,L.st,L.dbq===null?"":L.dbq,c,L.dbq===null?"":c-L.dbq]});
   return buildXlsx("스캔",R,[6,24,8,34,10,10,10,8]);
 }
-let DIRH=null;
-const DIROK=typeof window.showDirectoryPicker==="function";
-async function dirPerm(ask){if(!DIRH)return false;try{let p=await DIRH.queryPermission({mode:"readwrite"});if(p==="granted")return true;if(ask){p=await DIRH.requestPermission({mode:"readwrite"});return p==="granted"}}catch(e){}return false}
-function dirShow(){const e=$("dirInfo");if(!e)return;e.textContent=DIRH?"지정: "+DIRH.name+(" (저장할 때 이 폴더로 저장)"):"기본: 다운로드 폴더";const b=$("dirPick");if(b&&!DIROK){b.disabled=true;e.textContent="이 브라우저는 폴더 지정을 지원하지 않습니다 (기본: 다운로드 폴더)"}}
-async function dirLoad(){try{const h=await IDB.get("dir");if(h&&h.kind==="directory")DIRH=h}catch(e){}dirShow()}
-async function saveToDir(blob,name){
-  if(!DIRH)return false;
-  try{
-    if(!await dirPerm(true))return false;
-    const fh=await DIRH.getFileHandle(name,{create:true}),w=await fh.createWritable();await w.write(blob);await w.close();return true
-  }catch(e){return false}
-}
-function plainDownload(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
-function download(blob,name){
-  if(!DIRH){plainDownload(blob,name);return}
-  saveToDir(blob,name).then(ok=>{if(ok)toast(DIRH.name+" 폴더에 저장했습니다: "+name,4000);else{plainDownload(blob,name);toast("폴더에 저장하지 못해 다운로드 폴더로 저장했습니다: "+name,4500)}})
-}
-function download_old(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
-$("btnExport").onclick=()=>{ if(!rows.length){toast("저장할 스캔 내용이 없습니다.");return} const n=fname(); download(makeBlob(),n); expBump(); toast("엑셀 파일로 저장했습니다: "+n,3500) };
+function download(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+$("btnExport").onclick=()=>{ if(!rows.length){toast("저장할 스캔 내용이 없습니다.");return} download(makeBlob(),fname()); toast("엑셀 파일로 저장했습니다: "+fname(),3500) };
 $("btnShare").onclick=async()=>{ if(!rows.length){toast("공유할 스캔 내용이 없습니다.");return}
-  const n=fname(),f=new File([makeBlob()],n,{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
-  if(navigator.canShare&&navigator.canShare({files:[f]})){let ok=true;try{await navigator.share({files:[f],title:n})}catch(e){ok=false}if(ok)expBump()}else{download(f,n);expBump();toast("이 기기에서는 공유를 지원하지 않아 파일로 저장했습니다: "+n,3500)} };
+  const f=new File([makeBlob()],fname(),{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:fname()})}catch(e){}}else{download(f,fname());toast("이 기기에서는 공유를 지원하지 않아 파일로 저장했습니다.",3500)} };
 
 try{const d=localStorage.getItem("dig");if(d!==null&&d!==""&&isFinite(+d))DIG=+d}catch(e){}
 $("digSel").value=DIG;
-$("dirPick").onclick=async()=>{try{const h=await window.showDirectoryPicker({mode:"readwrite",id:"stockscan"});DIRH=h;await IDB.set("dir",h);dirShow();toast("저장 폴더를 지정했습니다: "+h.name,3000)}catch(e){if(e&&e.name!=="AbortError")toast("폴더를 지정하지 못했습니다: "+(e.message||e),4000)}};
-$("dirClear").onclick=async()=>{DIRH=null;try{await IDB.del("dir")}catch(e){}dirShow();toast("기본(다운로드 폴더)으로 되돌렸습니다.",2500)};
 $("digSel").addEventListener("input",()=>{const v=Number($("digSel").value);DIG=isFinite(v)&&v>=0?Math.floor(v):13;try{localStorage.setItem("dig",String(DIG))}catch(e){}});
 $("tsOk").onclick=()=>sound("ok");$("tsNo").onclick=()=>sound("nodata");$("tsDig").onclick=()=>sound("digit");
 $("srcSel").onchange=()=>{SRC=$("srcSel").value;try{localStorage.setItem("src",SRC)}catch(e){} render(); const b=lastB; if(b)showResult(b)};
@@ -831,14 +821,14 @@ function openEdit(b,isNew){
   ord.forEach(i=>{const x=H[i];const v=R[i]===undefined?"":R[i];h+=`<div class="fld"><div class="k">${esc(labelOf(x))}</div><input class="edin" data-i="${i}" data-o="${esc(v)}" value="${esc(v)}" ${numish(x)?'inputmode="decimal"':""}></div>`});
   if(!isNew||true){const d=DCM.get(String(b));h+=`<div class="fld"><div class="k">${DISC}<br><span class="small">앱 전용 · PC로 안 올라감</span></div><input class="dcin" inputmode="decimal" data-o="${d===undefined?"":d}" value="${d===undefined?"":d}"></div>`}
   const rlc=Object.keys(RL.pct).filter(c=>c===DISC||H.findIndex(x=>String(x).trim()===c)>=0);
-  if(rlc.length)h+=`<div class="small" style="margin-top:10px">자동 계산(%) : ${rlc.map(c=>esc(c)+" "+rlSign()+RL.pct[c]+"%").join(" · ")}<br>${rlBaseName()}를 입력하면 자동으로 들어갑니다. 들어간 뒤에도 직접 고칠 수 있습니다.</div><button class="btn" id="edAuto" style="margin-top:6px">% 자동 계산 다시 적용</button>`;
-  else h+=`<div class="small" style="margin-top:10px">설정 화면에서 가격별 %를 정해 두면 ${rlBaseName()} 입력 시 자동 계산됩니다.</div>`;
+  if(rlc.length)h+=`<div class="small" style="margin-top:10px">자동 계산(%) : ${rlc.map(c=>esc(c)+" "+(RL.mode==="margin"?"마진 ":"+")+RL.pct[c]+"%").join(" · ")}<br>입고단가를 입력하면 자동으로 들어갑니다. 들어간 뒤에도 직접 고칠 수 있습니다.</div><button class="btn" id="edAuto" style="margin-top:6px">% 자동 계산 다시 적용</button>`;
+  else h+=`<div class="small" style="margin-top:10px">설정 화면에서 가격별 %를 정해 두면 입고단가 입력 시 자동 계산됩니다.</div>`;
   h+=`<div class="row" style="margin-top:12px"><button class="btn g" id="edOk">저장</button><button class="btn gray" id="edCancel">취소</button></div></div>`;
   $("pgBody").innerHTML=h;$("pg").classList.add("on");$("pg").scrollTop=0;
   $("pgBody").querySelectorAll(".edin,.dcin").forEach(i=>i.addEventListener("input",()=>i.classList.toggle("chg",i.value!==i.dataset.o)));
   $("edCancel").onclick=()=>openPage(b);
-  {const ic=rlBaseIdx(H),cin=$("pgBody").querySelector(`.edin[data-i="${ic}"]`);
-   const auto=(say)=>{if(!cin)return;const cv=Number(String(cin.value).replace(/,/g,""));if(!(cv>0)){if(say)toast(rlBaseName()+"를 먼저 입력하세요.");return}
+  {const ic=colOf(H,NAMES.cost),cin=$("pgBody").querySelector(`.edin[data-i="${ic}"]`);
+   const auto=(say)=>{if(!cin)return;const cv=Number(String(cin.value).replace(/,/g,""));if(!(cv>0)){if(say)toast("입고단가를 먼저 입력하세요.");return}
      let n=0;for(const c of Object.keys(RL.pct)){if(c===DISC)continue;const j=H.findIndex(x=>String(x).trim()===c);if(j<0)continue;const e=$("pgBody").querySelector(`.edin[data-i="${j}"]`);if(!e||j===ic)continue;e.value=String(calcPrice(cv,RL.pct[c]));e.classList.toggle("chg",e.value!==e.dataset.o);n++}
      if(RL.pct[DISC]){const de=$("pgBody").querySelector(".dcin");if(de){de.value=String(calcPrice(cv,RL.pct[DISC]));de.classList.toggle("chg",de.value!==de.dataset.o);n++}}
      if(say)toast(n?`${n}개 가격을 자동 계산했습니다.`:"설정에서 정한 %가 없습니다.")};
@@ -875,29 +865,108 @@ $("btnEdShare").onclick=async()=>{if(!EDLOG.length){toast("수정한 내용이 �
   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:edName()})}catch(e){}}else{download(f,edName());toast("이 기기에서는 공유를 지원하지 않아 파일로 저장했습니다.",3500)}};
 
 
+/* ---------- 재고 DB 서버 연동 (서버연동 2.0) ---------- */
+const SV_VER="S2";
+const SVCFG=(typeof window!=="undefined"&&window.STOCK_SERVER)||{};
+function svLs(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
+function svLsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function svNorm(v){v=String(v||"").trim().replace(/\s+/g,"").replace(/\/+$/,"");if(!v)return "";
+  if(!/^https?:\/\//i.test(v))v=(/^(localhost|127\.|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(v)?"http://":"https://")+v;return v}
+function svUrl(){return svNorm(SVCFG.lock&&SVCFG.url?SVCFG.url:(svLs("svUrl")||SVCFG.url||""))}
+function svUser(){try{return JSON.parse(svLs("svUser")||"null")}catch(e){return null}}
+function svDev(){let d=svLs("svDev");if(!d){d="a"+Math.random().toString(36).slice(2,10)+Date.now().toString(36);svLsSet("svDev",d)}return d}
+function svSay(t){const e=$("svInfo");if(e)e.textContent=t}
+function svIdle(){const u=svUser();$("svWho").textContent=u?("· "+(u.dept?u.dept+" ":"")+u.name+" ("+u.role_label+")"):"";
+  const mv=svLs("svRev");svSay(u?("서버: "+svUrl().replace(/^https?:\/\//,"")+(mv?" · 폰 자료: 서버 #"+mv:"")):"설정 메뉴에서 서버 주소와 아이디·비밀번호로 로그인하세요.")}
+async function svFetch(path,opt,quick){
+  const url=svUrl();
+  if(!url)throw new Error("서버 주소를 설정해 주세요. (설정 메뉴 > 서버 연동 설정)");
+  if(location.protocol==="https:"&&/^http:/i.test(url)&&!/^http:\/\/(localhost|127\.)/i.test(url))throw new Error("이 앱은 https 로 열려 있어서 http 서버에 연결할 수 없습니다. 서버 관리자에게 https 주소를 받아 입력하세요.");
+  opt=opt||{};const tok=svLs("svTok");
+  opt.headers=Object.assign({"X-Device":svDev(),"X-Client":"app 30-"+SV_VER},tok?{"Authorization":"Bearer "+tok}:{},opt.headers||{});
+  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),quick?15000:600000);opt.signal=ctl.signal;
+  let r;try{r=await fetch(url+path,opt)}catch(e){throw new Error(e&&e.name==="AbortError"?"서버 응답이 없습니다 (시간 초과)":"서버에 연결할 수 없습니다. 주소·인터넷·서버를 확인하세요")}finally{clearTimeout(tm)}
+  if(r.status===401&&path!=="/api/login"){svLsSet("svTok","");svLsSet("svUser","");svIdle();throw new Error("로그인이 만료되었습니다. 설정 메뉴에서 다시 로그인하세요.")}
+  return r}
+async function svJson(path,opt,quick){const r=await svFetch(path,opt,quick);const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.error||("서버 오류 ("+r.status+")"));e.status=r.status;throw e}return j}
+function svNeedLogin(){if(svLs("svTok"))return false;toast("먼저 서버에 로그인하세요. (설정 메뉴 > 서버 연동 설정)",4000);$("svInfo").textContent="로그인이 필요합니다.";return true}
+function svFill(){$("svAppVer").textContent="(앱 "+$("ver").textContent+")";const u=svUser();
+  $("svUrlIn").value=svUrl();$("svUrlIn").disabled=!!(SVCFG.lock&&SVCFG.url);
+  $("svCfgInfo").textContent=u?("로그인됨: "+(u.dept?u.dept+" ":"")+u.name+" · 아이디 "+u.login+" · "+u.role_label):"로그인되어 있지 않습니다."}
+$("svOpen").onclick=()=>{$("btnSp").click();setTimeout(()=>{svFill();const c=$("svCfgCard");if(c&&c.scrollIntoView)c.scrollIntoView({block:"center"})},150)};
+$("btnSp").addEventListener("click",()=>setTimeout(svFill,50));
+$("svLogin").onclick=async()=>{
+  const url=svNorm($("svUrlIn").value||svUrl()),id=$("svIdIn").value.trim(),pw=$("svPwIn").value;
+  if(!url){$("svCfgInfo").textContent="서버 주소를 입력하세요.";return}
+  if(!id||!pw){$("svCfgInfo").textContent="아이디와 비밀번호를 입력하세요.";return}
+  if(!(SVCFG.lock&&SVCFG.url))svLsSet("svUrl",url);
+  $("svCfgInfo").textContent="로그인 중...";
+  try{const j=await svJson("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,pw})},true);
+    svLsSet("svTok",j.token);svLsSet("svUser",JSON.stringify(j.user));$("svPwIn").value="";svIdle();svFill();toast("서버에 로그인했습니다. ("+j.user.name+")",3000)}
+  catch(e){$("svCfgInfo").textContent="로그인 실패: "+e.message}};
+$("svLogout").onclick=async()=>{try{if(svLs("svTok"))await svFetch("/api/logout",{method:"POST"},true)}catch(e){}
+  svLsSet("svTok","");svLsSet("svUser","");svIdle();svFill();toast("로그아웃했습니다.",2500)};
+async function svLoadFile(blob,name){
+  const file=new File([blob],name,{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+  const dt=new DataTransfer();dt.items.add(file);const fi=$("fileIn");fi.files=dt.files;const t0=Date.now();
+  fi.dispatchEvent(new Event("change"));        // 기존 [모바일 파일 불러오기]와 같은 처리
+  while(Date.now()-t0<240000){if(dbMeta&&dbMeta.file===name&&dbMeta.time>=t0)return true;await new Promise(r=>setTimeout(r,300))}
+  return false}
+$("svGetBtn").onclick=async()=>{
+  if(svNeedLogin())return;
+  try{
+    svSay("서버 확인 중...");
+    const i=await svJson("/api/db/info",{},true);
+    if(!i.count){svSay("서버 DB가 비어 있습니다. 서버 관리자가 DB를 먼저 올려야 합니다.");return}
+    const same=svLs("svRev")===String(i.rev)&&svLs("svEpoch")===i.epoch;
+    let msg="서버의 전체 DB를 받아 이 폰의 자료를 바꿉니다.\n\n서버 상품: "+i.count.toLocaleString()+"개\n서버 자료: #"+i.rev+(i.last_updated?" (최종 갱신 "+i.last_updated+")":"")+"\n이 폰의 자료: "+(svLs("svRev")?"서버 #"+svLs("svRev"):"서버 자료가 아님");
+    if(same)msg+="\n\n※ 이미 같은 자료를 받아 두었습니다.";
+    if(EDLOG.length)msg+="\n\n※ 이 폰에 서버로 올리지 않은 수정 "+EDLOG.length+"건이 있습니다. 받으면 이 수정은 사라집니다.\n(먼저 [수정 올리기]를 하세요)";
+    if(!confirm(msg+"\n\n계속할까요?")){svIdle();return}
+    EDLOG=[];await IDB.set("edits",[]);EDR.clear();edInfo();
+    toast("서버에서 받는 중입니다...",600000);
+    const r=await svFetch("/api/db/mobile.xlsx");
+    if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.error||("받기 실패 ("+r.status+")"))}
+    const blob=await r.blob();const nm="서버자료_"+i.rev+".xlsx";
+    const ok=await svLoadFile(blob,nm);
+    if(ok){svLsSet("svRev",String(i.rev));svLsSet("svEpoch",i.epoch);svIdle()}else svSay("파일을 불러오지 못했습니다. 다시 시도하세요.")
+  }catch(e){toast(e.message,6000);svSay(e.message)}};
+$("svPutBtn").onclick=async()=>{
+  if(svNeedLogin())return;
+  if(!EDLOG.length){toast("서버로 올릴 수정이 없습니다.");return}
+  const u=svUser();if(u&&u.role==="viewer"){toast("조회만 가능한 계정이라 올릴 수 없습니다. 서버 관리자에게 문의하세요.",5000);return}
+  try{
+    toast("서버로 올리는 중...",600000);
+    const edits=EDLOG.map(e=>({type:e.type,bc:e.b,name:e.name,field:e.field,old:e.old,nw:e.nw}));
+    const j=await svJson("/api/db/upload-edits",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({source:"스캐너앱",edits})});
+    let msg="서버 DB(자료 #"+j.rev+")에 반영했습니다.\n\n새 상품 "+j.new+"개, 수정 "+j.modified+"개 상품("+j.fields+"칸)"+(j.skipped?", 이미 같은 값 "+j.skipped+"개":"");
+    if(j.overwritten)msg+="\n\n※ 다른 곳에서 먼저 바뀐 값을 덮어쓴 칸이 "+j.overwritten+"개 있습니다. (서버 관리자가 변경 이력에서 확인할 수 있습니다)";
+    if(j.ignored)msg+="\n\n※ 서버 DB에 없는 항목 "+j.ignored+"건(입고업체 등)은 올리지 않았습니다.";
+    svSay("서버 자료 #"+j.rev+"에 반영: 새 상품 "+j.new+", 수정 "+j.modified);toast("서버에 반영했습니다.",3000);
+    if(confirm(msg+"\n\n서버의 최신 자료를 지금 받아 이 폰을 최신으로 바꿀까요?\n(확인하면 이 폰의 수정 목록은 비워지고 서버 자료로 교체됩니다)"))$("svGetBtn").onclick();
+  }catch(e){toast(e.message,6000);svSay(e.message)}};
+svIdle();
+
 /* ---------- 설정 페이지 / 자동 계산(%) ---------- */
 let RL={mode:"markup",unit:10,round:"round",pct:{}};
 try{const x=JSON.parse(localStorage.getItem("rules")||"{}");if(x&&typeof x==="object")RL=Object.assign(RL,x);if(!RL.pct||typeof RL.pct!=="object")RL.pct={}}catch(e){}
 function rlSave(){try{localStorage.setItem("rules",JSON.stringify(RL))}catch(e){}}
 function tgtCols(){const s=[...PRICE_NAMES,DISC];for(const H of [HDB,HBK])H.forEach((h,i)=>{h=String(h).trim();if(i>=2&&/^판매가$/.test(h)&&!s.includes(h))s.push(h)});return s}
-function rlBaseName(){return RL.mode==="cons"?"소비자가":RL.mode==="s10"?"판매가 10":"입고단가"}
-function rlBaseIdx(H){return RL.mode==="cons"?H.findIndex(x=>String(x).trim()==="소비자가"):RL.mode==="s10"?H.findIndex(x=>String(x).trim()==="판매가 10"):colOf(H,NAMES.cost)}
-function rlSign(){return RL.mode==="margin"?"마진 ":RL.mode==="markup"?"+":"할인 "}
-function calcPrice(cost,pct){let v=RL.mode==="margin"?cost/(1-pct/100):(RL.mode==="cons"||RL.mode==="s10")?cost*(1-pct/100):cost*(1+pct/100);const u=Number(RL.unit)||1;v=RL.round==="ceil"?Math.ceil(v/u-1e-9)*u:RL.round==="floor"?Math.floor(v/u+1e-9)*u:Math.round(v/u)*u;return v}
-function rlOk(n){return isFinite(n)&&n>0&&(RL.mode==="markup"||n<100)}
+function calcPrice(cost,pct){let v=RL.mode==="margin"?cost/(1-pct/100):cost*(1+pct/100);const u=Number(RL.unit)||1;v=RL.round==="ceil"?Math.ceil(v/u-1e-9)*u:RL.round==="floor"?Math.floor(v/u+1e-9)*u:Math.round(v/u)*u;return v}
+function rlOk(n){return isFinite(n)&&n>0&&(RL.mode!=="margin"||n<100)}
 function dcInfo(){$("dcInfo").textContent=`저장된 앱할인가 ${DCM.size.toLocaleString()}건`}
 $("dcClear").onclick=async()=>{if(!DCM.size){toast("지울 할인가가 없습니다.");return}if(!confirm("앱할인가 "+DCM.size+"건을 모두 지울까요?"))return;DCM=new Map();await dcSave();dcInfo();toast("앱할인가를 모두 지웠습니다.")};
 function spRender(){dcInfo();
   $("rlMode").value=RL.mode;$("rlUnit").value=String(RL.unit);$("rlRound").value=RL.round;
   $("rlTab").innerHTML=tgtCols().map(c=>{const p=RL.pct[c];return `<tr><td><b>${esc(c)}</b></td><td><input class="rlin" data-c="${esc(c)}" type="number" inputmode="decimal" step="0.1" placeholder="사용 안 함" value="${p===undefined?"":p}"> %</td><td class="small" data-ex="${esc(c)}"></td></tr>`}).join("");
   spEx()}
-function spEx(){const cost=1000;document.querySelectorAll("#rlTab td[data-ex]").forEach(td=>{const p=RL.pct[td.dataset.ex];td.textContent=p?`예) ${rlBaseName()} ${cost.toLocaleString()}원 → ${calcPrice(cost,p).toLocaleString()}원`:""});
+function spEx(){const cost=1000;document.querySelectorAll("#rlTab td[data-ex]").forEach(td=>{const p=RL.pct[td.dataset.ex];td.textContent=p?`예) 입고단가 ${cost.toLocaleString()}원 → ${calcPrice(cost,p).toLocaleString()}원`:""});
   const n=Object.keys(RL.pct).length;$("rlEx").textContent=n?`지금 ${n}개 가격에 자동 계산이 적용됩니다. (0%는 입력할 수 없고, 비우면 해제됩니다)`:"아직 정한 %가 없습니다. 칸에 숫자를 넣으면 상품 수정 때 자동으로 계산됩니다."}
 $("rlTab").addEventListener("change",e=>{const t=e.target;if(!t.classList.contains("rlin"))return;const c=t.dataset.c,v=t.value.trim();
   if(v===""){delete RL.pct[c]}
-  else{const n=Number(v);if(!rlOk(n)){toast(n===0?"0%는 입력할 수 없습니다. (사용하지 않으려면 비워 두세요)":RL.mode!=="markup"&&n>=100?(RL.mode==="margin"?"마진율":"할인율")+"은 100% 미만으로 입력하세요.":"0보다 큰 숫자를 입력하세요.",3500);t.value=RL.pct[c]===undefined?"":RL.pct[c];return}RL.pct[c]=n}
+  else{const n=Number(v);if(!rlOk(n)){toast(n===0?"0%는 입력할 수 없습니다. (사용하지 않으려면 비워 두세요)":RL.mode==="margin"&&n>=100?"마진율은 100% 미만으로 입력하세요.":"0보다 큰 숫자를 입력하세요.",3500);t.value=RL.pct[c]===undefined?"":RL.pct[c];return}RL.pct[c]=n}
   rlSave();spEx()});
-$("rlMode").onchange=()=>{RL.mode=$("rlMode").value;if(RL.mode!=="markup"){for(const c of Object.keys(RL.pct))if(RL.pct[c]>=100){delete RL.pct[c]}}rlSave();spRender()};
+$("rlMode").onchange=()=>{RL.mode=$("rlMode").value;if(RL.mode==="margin"){for(const c of Object.keys(RL.pct))if(RL.pct[c]>=100){delete RL.pct[c]}}rlSave();spRender()};
 $("rlUnit").onchange=()=>{RL.unit=Number($("rlUnit").value);rlSave();spEx()};
 $("rlRound").onchange=()=>{RL.round=$("rlRound").value;rlSave();spEx()};
 $("btnSp").onclick=()=>{spRender();info();edInfo();$("sp").classList.add("on");$("sp").scrollTop=0};
@@ -930,17 +999,17 @@ function xRefresh(){
   o.innerHTML=opt;o.value=cur;if(o.value!==cur){o.value="auto";XS.costCol="auto"}
   $("xpNoData").checked=XS.noData;$("xpSkip0").checked=XS.skip0;$("xpName").value=XS.name==="심포니업로드"?"":XS.name;
   const R=xRows(),tq=R.out.reduce((a,x)=>a+x[1],0);
-  $("xpSum").innerHTML=`작업: <b>${esc($("job").value||"(이름 없음)")}</b> / ${esc($("date").value||today())}<br>저장될 파일 이름: <b>${esc(xName(false))}</b>${cleanJ($("job").value)?"":" (작업명을 입력하면 작업명_날짜_횟수로 저장됩니다)"}<br>스캔 ${rows.length}줄 → 파일에 들어갈 상품 <b>${R.out.length}종류 / 총 ${tq.toLocaleString()}개</b>`+
+  $("xpSum").innerHTML=`작업: <b>${esc($("job").value||"(이름 없음)")}</b> / ${esc($("date").value||today())}<br>스캔 ${rows.length}줄 → 파일에 들어갈 상품 <b>${R.out.length}종류 / 총 ${tq.toLocaleString()}개</b>`+
    (R.nodata?`<br>⚠ 자료에 없는 바코드 ${R.nodata}종류${XS.noData?" (포함됨, 매입가 빈 칸)":" (제외됨)"}`:"")+(R.nocost?`<br>⚠ 매입가가 비어 있는 상품 ${R.nocost}종류`:"")+(R.zero?`<br>수량 0 이하로 제외 ${R.zero}종류`:"");
   $("xpList").innerHTML=R.out.slice(0,30).map(x=>`<tr><td>${esc(x[0])}</td><td class="n">${x[1]}</td><td class="n">${x[2]===""?"-":fmtP(x[2])}</td></tr>`).join("")||'<tr><td colspan="3" class="small">스캔한 내용이 없습니다.</td></tr>'}
-function xName(withCost){const e=expBase();if(e)return e+".xlsx";const d=($("date").value||today()).replace(/-/g,"");const base=(XS.name||"심포니업로드").replace(/[\\\/:*?"<>|]/g,"").trim()||"심포니업로드";return base+(withCost?"_매입가포함":"")+"_"+d+".xlsx"}
+function xName(withCost){const d=($("date").value||today()).replace(/-/g,"");const base=(XS.name||"심포니업로드").replace(/[\\\/:*?"<>|]/g,"").trim()||"심포니업로드";return base+(withCost?"_매입가포함":"")+"_"+d+".xlsx"}
 function xBlob(withCost){const R=xRows().out;
   const T=[withCost?["바코드","수량","매입가"]:["바코드","수량"]];for(const x of R)T.push(withCost?[x[0],x[1],x[2]]:[x[0],x[1]]);
   return buildXlsx("심포니업로드",T,withCost?[22,10,12]:[22,10])}
-function xSave(wc){if(!rows.length){toast("스캔한 내용이 없습니다.");return}if(!xRows().out.length){toast("파일에 넣을 상품이 없습니다. 설정을 확인하세요.",3000);return}const n=xName(wc);download(xBlob(wc),n);expBump();xRefresh();toast("저장했습니다: "+n,3500)}
+function xSave(wc){if(!rows.length){toast("스캔한 내용이 없습니다.");return}if(!xRows().out.length){toast("파일에 넣을 상품이 없습니다. 설정을 확인하세요.",3000);return}download(xBlob(wc),xName(wc));toast("저장했습니다: "+xName(wc),3500)}
 async function xShare(wc){if(!rows.length){toast("스캔한 내용이 없습니다.");return}if(!xRows().out.length){toast("파일에 넣을 상품이 없습니다. 설정을 확인하세요.",3000);return}
   const n=xName(wc),f=new File([xBlob(wc)],n,{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
-  if(navigator.canShare&&navigator.canShare({files:[f]})){let ok=true;try{await navigator.share({files:[f],title:n})}catch(e){ok=false}if(ok){expBump();xRefresh()}}else{download(f,n);expBump();xRefresh();toast("이 기기에서는 공유를 지원하지 않아 파일로 저장했습니다: "+n,3500)}}
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:n})}catch(e){}}else{download(f,n);toast("이 기기에서는 공유를 지원하지 않아 파일로 저장했습니다.",3500)}}
 $("btnXp").onclick=()=>{xRefresh();$("xp").classList.add("on");$("xp").scrollTop=0};
 $("xpBack").onclick=()=>$("xp").classList.remove("on");
 $("xpCost").onchange=()=>{XS.costCol=$("xpCost").value;xsSave();xRefresh()};
@@ -1020,7 +1089,7 @@ let PCL=[],pcKind="",pcLastB="";
 try{PCL=JSON.parse(localStorage.getItem("pcList")||"[]");if(!Array.isArray(PCL))PCL=[];pcKind=localStorage.getItem("pcKind")||""}catch(e){PCL=[]}
 function pcSave(){try{localStorage.setItem("pcList",JSON.stringify(PCL))}catch(e){}}
 function pcKindNow(){let k=pcKind||PRICE;if(!k||k==="*"){const c=priceCols();k=c.includes("판매가")?"판매가":(c[0]||"판매가")}return k}
-function pcFill(){const sel=$("pcSel");if(!sel)return;const cols=priceCols().filter(c=>c!==DISC||DCM.size);let h='<option value="">조회POP에 쓸 대표 가격과 같음</option>';cols.forEach(c=>h+=`<option value="${esc(c)}">${esc(c)}</option>`);sel.innerHTML=h;sel.value=cols.includes(pcKind)?pcKind:""}
+function pcFill(){const sel=$("pcSel");if(!sel)return;const cols=priceCols().filter(c=>c!==DISC||DCM.size);let h='<option value="">대표 판매가와 같음</option>';cols.forEach(c=>h+=`<option value="${esc(c)}">${esc(c)}</option>`);sel.innerHTML=h;sel.value=cols.includes(pcKind)?pcKind:""}
 function pcNum(v){if(v===undefined||v===null||v==="")return null;const n=Number(String(v).replace(/,/g,""));return isFinite(n)?n:null}
 function pcPick(row,H,kind,b){if(kind===DISC)return pcNum(DCM.get(String(b)));if(!row)return null;const i=H.findIndex((h,j)=>j>=2&&String(h)===kind);return i>=0?pcNum(row[i]):null}
 function pcResolve(b,kind){
@@ -1202,7 +1271,7 @@ $("camRes").addEventListener("click",e=>{if(!e.target.closest("[data-more]"))ret
 (async function(){
   load();
   try{ if(localStorage.getItem("kb")==="off"){$("bc").setAttribute("inputmode","none");$("btnKb").textContent="화상 키보드 켜기"} }catch(e){}
-  try{ await IDB.open(); await dirLoad(); await loadAllData(); ensurePriceCols(); const ed=await IDB.get("edits"); if(Array.isArray(ed))EDLOG=ed; edInfo(); }catch(e){}
+  try{ await IDB.open(); await loadAllData(); ensurePriceCols(); const ed=await IDB.get("edits"); if(Array.isArray(ed))EDLOG=ed; edInfo(); }catch(e){}
   try{SRC=localStorage.getItem("src")||"first";PRICE=localStorage.getItem("price")||""}catch(e){}
   $("srcSel").value=SRC; fillPriceSel();
   info(); spRender(); render(); $("bc").focus();
